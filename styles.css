@@ -668,7 +668,7 @@ footer.card.sf{margin:0;padding:var(--pad-card)}
 @media(max-width:640px){.dhero{aspect-ratio:auto;min-height:0}.dhero img{position:relative;inset:auto;display:block;height:auto;aspect-ratio:16/9}
  .dhero figcaption{position:static;background:#1C1F24;padding:var(--s4)}.dh-d{-webkit-line-clamp:4}}
 
-/* Nov 14 2026: Today's lead on Portfolio — full-width white card, photo on top, headline and summary below. Nov 15 2026: same card on Markets. */
+/* Nov 14 2026: Today's lead hero — full-width white card, photo on top, headline and summary below. Dec 1 2026: weekly carousel lives on Markets. */
 body:is([data-page="index"],[data-page="markets"]) #s-lead:empty{display:none}
 body:is([data-page="index"],[data-page="markets"]) .dhero{display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;min-height:0;height:auto;margin:0;padding:0;gap:0;background:var(--surf);color:var(--ink);border:1px solid var(--edge);border-radius:12px;overflow:hidden;position:relative;box-shadow:var(--elev)}
 body:is([data-page="index"],[data-page="markets"]) .dhero.card:hover{border-color:var(--navy)}
@@ -802,11 +802,11 @@ footer.sf:hover,footer.card.sf:hover{border-color:transparent}
 .sb>.logo.lockup .bm{width:auto;height:80px}
 .sb>.logo.lockup .wmk{display:block;width:100%;max-width:196px;height:auto}
 
-/* Nov 15 2026: Portfolio weekly headline carousel. Same hero look; arrows on the photo, dots under the caption. */
-body:is([data-page="index"]) .dcarousel.card{position:relative;margin:0;padding:0;overflow:hidden;background:var(--surf);color:var(--ink);border:1px solid var(--edge);border-radius:12px;box-shadow:var(--elev)}
-body:is([data-page="index"]) .dcarousel.card:hover{border-color:var(--navy)}
-body:is([data-page="index"]) .dcarousel .dhero{border:0;box-shadow:none;border-radius:0;margin:0;height:auto}
-body:is([data-page="index"]) .dcarousel .dhero.card:hover{border-color:transparent}
+/* Nov 15 2026: weekly headline carousel. Same hero look; arrows on the photo, dots under the caption. Dec 1 2026: on Markets. */
+body:is([data-page="index"],[data-page="markets"]) .dcarousel.card{position:relative;margin:0;padding:0;overflow:hidden;background:var(--surf);color:var(--ink);border:1px solid var(--edge);border-radius:12px;box-shadow:var(--elev)}
+body:is([data-page="index"],[data-page="markets"]) .dcarousel.card:hover{border-color:var(--navy)}
+body:is([data-page="index"],[data-page="markets"]) .dcarousel .dhero{border:0;box-shadow:none;border-radius:0;margin:0;height:auto}
+body:is([data-page="index"],[data-page="markets"]) .dcarousel .dhero.card:hover{border-color:transparent}
 .dcarousel-viewport{position:relative;overflow:hidden;container-type:inline-size}
 .dcarousel-track{display:flex;align-items:stretch;transition:transform .4s ease}
 .dcarousel-slide{flex:0 0 100%;min-width:100%;max-width:100%}

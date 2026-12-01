@@ -398,7 +398,7 @@ tvWidget($("#tape"),"ticker-tape",{symbols:LIVE.map(t=>({proName:TV[t],title:t})
   const free=pb.bottom-pad-after-tb.bottom;if(free<=1)return;const h=Math.floor((rows.length*52+free)/rows.length*10)/10;t.style.setProperty("--row-h",Math.max(52,h)+"px")}
  const go=()=>requestAnimationFrame(fill);new ResizeObserver(go).observe($("#detail")||t);new MutationObserver(go).observe(t.tBodies[0],{childList:true});addEventListener("resize",go);setTimeout(fill,100)})();
 
-/* Portfolio weekly headline carousel (Nov 15 2026): arrows, dots, swipe, 7s auto-advance paused on hover and when reduced-motion is on. ?slide=2 or #slide-2 selects a slide for previews. */
+/* Markets weekly headline carousel (Nov 15 2026; moved from Portfolio Dec 1 2026): arrows, dots, swipe, 7s auto-advance paused on hover and when reduced-motion is on. ?slide=2 or #slide-2 selects a slide for previews. */
 (function(){const root=document.querySelector(".dcarousel");if(!root)return;
  const track=root.querySelector(".dcarousel-track"),slides=[...root.querySelectorAll(".dcarousel-slide")],n=slides.length;
  if(!track||n<2)return;
