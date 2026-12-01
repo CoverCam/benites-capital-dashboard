@@ -233,7 +233,7 @@ if(has("#big"))$("#big").innerHTML=D.big.map(b=>`<div class="it"><div class="h">
 let uRange="1Y";const UST=D.ust||{};
 function bp(a,b){return a==null||b==null?null:(a-b)*100}
 const fbp=v=>v==null?'<span class="cap">n/a</span>':`<span class="${v>=0?"up":"dn"}">${v>=0?"+":""}${v.toFixed(0)} bp</span>`;
-if(has("#usttiles"))$("#usttiles").innerHTML=[["y2","2-yr (futures)"],["y5","5-yr"],["y10","10-yr"],["y30","30-yr"]].map(([k,l])=>{const h=UST[k];if(!h||h.length<2)return"";const n=h.length,v=h[n-1][1];
+if(has("#usttiles"))$("#usttiles").innerHTML=[["y2",(D.ust_src||{}).y2==="FRED"?"2-yr":"2-yr (futures)"],["y5","5-yr"],["y10","10-yr"],["y30","30-yr"]].map(([k,l])=>{const h=UST[k];if(!h||h.length<2)return"";const n=h.length,v=h[n-1][1];
  return`<div class="sc"><div class="n">${l} yield</div><div class="v num">${fmt(v,2)}%</div><div class="row"><span class="chg num">${fbp(bp(v,h[n-2][1]))} day</span>${spark(h)}</div><div class="cap">Close ${md(h[n-1][0])}</div></div>`}).join("");
 function renderUST(){const h=UST.y10;if(!h){$("#usthist").innerHTML='<div class="empty">Treasury data unavailable.</div>';return}
  const i0=uRange=="5Y"?0:since(h,uRange),seg=h.slice(i0),pts=seg.map(z=>z[1]);
