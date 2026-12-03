@@ -122,12 +122,12 @@ const SHORTN={JPM:"JPMorgan",SPY:"S&P 500",PS:"Pershing Square",XLP:"Consumer St
 const SECTOR={AXP:"Financials",JPM:"Financials",RJF:"Financials",PS:"Financials",XLF:"Financials",V:"Financials",MA:"Financials",MSFT:"Technology",NVDA:"Technology",TSM:"Technology",
  LMT:"Industrials",UBER:"Industrials",MRNA:"Health Care",HHH:"Real Estate",XLE:"Energy",XLP:"Consumer Staples",SPY:"Broad market",FNMA:"Financials",FMCC:"Financials",INTC:"Technology"};
 let bySec=false;
-const COLS=[["t","Ticker"],["price","Close"],["d1","Day"],["d5","5 day"],["m1","1 month"],["ytd","YTD"],["tpe","P/E"]];
+const COLS=[["t","Ticker"],["price","Close"],["d1","Day"],["d5","5 day"],["m1","1 month"],["ytd","YTD"],["fpe","Fwd P/E"]];
 const HIDEM=new Set(["m1","ytd"]);
 let sortK="t",sortD=1,sel=null;const P=Object.fromEntries(D.tickers.map(t=>[t,perf(t)]));
 function peCalc(t,p){const x=D.tick[t]||{},q=P[t];if(!q)return;q.tpe=x.teps>0&&p?p/x.teps:(x.tpe>0&&x.teps==null?x.tpe:null);q.fpe=x.feps>0&&p?p/x.feps:(x.pe>0&&x.feps==null?x.pe:null);for(const k of["tpe","fpe"])if(!(q[k]>0)||q[k]>999)q[k]=null}
 D.tickers.forEach(t=>peCalc(t,P[t].price));
-const peF=v=>v==null?'<span class="na">n/a</span>':fmt(v,1);
+const peF=v=>v==null?'<span class="na">—</span>':fmt(v,1);
 const BCL=[];let bcq=0;
 window.BC_livePrice=(t,p)=>{p=+p;if(!(p>0)||!P[t])return;peCalc(t,p);BCL.forEach(f=>f(t,p));if(!bcq){bcq=1;requestAnimationFrame(()=>{bcq=0;if(has("#wl"))renderWL()})}};
 window.addEventListener("message",e=>{const m=e.data;if(m&&m.bcPrice)for(const[t,p]of Object.entries(m.bcPrice))window.BC_livePrice(t,+p)});
@@ -139,7 +139,7 @@ function renderWL(){const th=$("#wl thead tr");th.innerHTML=COLS.map(([k,l],i)=>
  const sk=t=>SECTOR[t]||"Other",grp={};ts.forEach(t=>(grp[sk(t)]=grp[sk(t)]||[]).push(t));
  const gorder=Object.keys(grp).sort((a,b)=>(a=="Broad market")-(b=="Broad market")||grp[b].length-grp[a].length||a.localeCompare(b));
  const gavg=g=>{const v=grp[g].map(t=>P[t].d1).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
- const rowH=t=>{const p=P[t];return`<tr data-t="${t}" class="${t==sel?"sel":""}"><td><span class="tkw">${lg(t)}<span><span class="tk">${t}</span><span class="nm">${esc(SHORTN[t]||D.tick[t].name)}</span></span></span></td><td class="num">$${fmt(p.price)}</td><td class="num">${fp(p.d1)}</td><td class="num">${fp(p.d5)}</td><td class="num hide-m">${fp(p.m1)}</td><td class="num hide-m">${fp(p.ytd)}</td><td class="num pe">${peF(p.tpe)}</td></tr>`};
+ const rowH=t=>{const p=P[t];return`<tr data-t="${t}" class="${t==sel?"sel":""}"><td><span class="tkw">${lg(t)}<span><span class="tk">${t}</span><span class="nm">${esc(SHORTN[t]||D.tick[t].name)}</span></span></span></td><td class="num">$${fmt(p.price)}</td><td class="num">${fp(p.d1)}</td><td class="num">${fp(p.d5)}</td><td class="num hide-m">${fp(p.m1)}</td><td class="num hide-m">${fp(p.ytd)}</td><td class="num pe">${peF(p.fpe)}</td></tr>`};
  $("#wl tbody").innerHTML=bySec?gorder.map(g=>`<tr class="secr"><td colspan="${COLS.length}"><span class="secn">${esc(g)}</span><span class="cap secc">${grp[g].length} ${grp[g].length==1?"holding":"holdings"} · day avg</span> <span class="num secv">${fp(gavg(g))}</span></td></tr>`+grp[g].map(rowH).join("")).join(""):ts.map(rowH).join("");
  $("#wl tbody").querySelectorAll("tr[data-t]").forEach(r=>r.onclick=()=>select(r.dataset.t,true));if(!sel)select(ts[0]);fitWL()}
 function fitWL(){const w=$("#wl"),tw=w.closest(".tw");if(!tw)return;w.classList.remove("cmp");if(tw.scrollWidth>tw.clientWidth+1)w.classList.add("cmp")}
@@ -173,7 +173,7 @@ ${asofNote()}</div>
   const ab=cov.filter(t=>D.tick[t].high&&LP[t]>D.tick[t].high),bl=cov.filter(t=>D.tick[t].low&&LP[t]<D.tick[t].low),n=[];
   if(ab.length)n.push(`${ab.join(", ")} ${ab.length==1?"trades":"trade"} above every analyst target.`);
   if(bl.length)n.push(`${bl.join(", ")} ${bl.length==1?"trades":"trade"} below even the lowest analyst target.`);
-  $("#anotes").innerHTML=(n.length?`<p><b>Worth noting:</b> ${esc(n.join(" "))}</p>`:"")+`<div class="cap">${(()=>{const f=D.uncovered.filter(t=>(D.tick[t]||{}).fund),c=D.uncovered.filter(t=>!(D.tick[t]||{}).fund);return[c.length?"No targets for "+esc(c.join(", "))+".":"",f.length?"Funds and ETFs ("+esc(f.join(", "))+") have none.":""].filter(Boolean).join(" ")})()} Consensus targets via Yahoo Finance (morning pull). P/E is in the holdings table.</div>`}
+  $("#anotes").innerHTML=(n.length?`<p><b>Worth noting:</b> ${esc(n.join(" "))}</p>`:"")+`<div class="cap">${(()=>{const f=D.uncovered.filter(t=>(D.tick[t]||{}).fund),c=D.uncovered.filter(t=>!(D.tick[t]||{}).fund);return[c.length?"No targets for "+esc(c.join(", "))+".":"",f.length?"Funds and ETFs ("+esc(f.join(", "))+") have none.":""].filter(Boolean).join(" ")})()} Consensus targets via Yahoo Finance (morning pull). Fwd P/E is in the holdings table.</div>`}
  let q=0;BCL.push((t,p)=>{if(!(t in LP)||LP[t]===p)return;LP[t]=p;if(!q){q=1;requestAnimationFrame(()=>{q=0;draw()})}});
  draw();
  /* selected company's consensus (moved here from the detail panel) */
