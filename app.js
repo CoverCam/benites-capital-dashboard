@@ -64,7 +64,7 @@ function earnBlock(t){const x=ER[t],hd=c=>`<h2 class="eth"><span class="lgh">${l
  ${erow(h&&h.basis?"EPS ("+esc(h.basis)+")":"EPS",h&&h.eps!=null?"$"+fmt(h.eps):(h&&h.pending?"Pending":"n/a"),h&&h.est!=null?"$"+fmt(h.est):"",h&&h.est!=null&&h.eps!=null?fp(h.surprise,1):"",h&&h.est!=null&&h.eps!=null?echip(h.surprise):"")}
  ${erow("Revenue YoY",yoy==null?"n/a":fp(yoy,1),yo||prev?"vs year ago":"Prior year n/a","","")}</tbody></table></div>
  ${x.takeaway||x.guidance?`<div class="enotes">${x.takeaway?`<div><div class="k">Takeaway</div><p>${esc(x.takeaway)} ${x.takeaway_url?`<a href="${esc(x.takeaway_url)}" target="_blank" rel="noopener">${esc(x.takeaway_source||"Source")}</a>`:""}</p></div>`:""}${x.guidance?`<div><div class="k">Guidance</div><p>${esc(x.guidance)}</p></div>`:""}</div>`:""}
- <div class="e2 ech2"><div><div class="k2">Revenue by quarter</div><div class="chart">${ebars(qs.map(z=>z.revenue),qs.map(z=>qLab(z)),money)}</div></div><div><div class="k2">EPS vs estimate</div><div class="chart">${eepsChart(hs,hs.map(z=>z.label||qlReport(z.date,fy)))}</div></div></div>
+ <div class="e2 ech2"><div><div class="k2">Revenue by quarter</div><div class="chart">${ebars(qs.map(z=>z.revenue),qs.map(z=>qLab(z)),money)}</div></div><div><div class="k2">EPS vs. estimate</div><div class="chart">${eepsChart(hs,hs.map(z=>z.label||qlReport(z.date,fy)))}</div></div></div>
  <div class="cap esrc">Via Yahoo Finance${src.url?`; latest quarter from <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.source)}</a>${src.revenue_est_source?"; estimate "+esc(src.revenue_est_source):""}`:""}.</div>`}
 /* ETF fund profile (preview Nov 14 2026): sector ETFs have no earnings, so #s-earnd shows costs, yield and top 10 holdings instead */
 const ETF=D.etf||{};
@@ -240,7 +240,7 @@ function renderUST(){const h=UST.y10;if(!h){$("#usthist").innerHTML='<div class=
  $("#ur").innerHTML=["1M","3M","6M","1Y","5Y"].map(r=>`<button class="${r==uRange?"on":""}">${r}</button>`).join("");$("#ur").querySelectorAll("button").forEach(b=>b.onclick=()=>{uRange=b.textContent;renderUST()});
  $("#urc").innerHTML=`${uRange}: ${fbp(bp(pts[pts.length-1],pts[0]))}`;
  const W=Math.max(300,($("#ustc").clientWidth||800)-48);
- $("#uchart").innerHTML=axisChart([{pts,color:NAVY,w:2,label:1}],{W,H:innerWidth<640?220:300,dates:seg.map(z=>z[0]),yf:v=>fmt(v,2)+"%",area:1,tip:(i,S)=>{const d=i>0?bp(S[0].pts[i],S[0].pts[i-1]):null;return`<div class="tv num">${fmt(S[0].pts[i],3)}%</div>${d!=null?`<div class="num">${fbp(d)} vs prior day</div>`:""}`}})}
+ $("#uchart").innerHTML=axisChart([{pts,color:NAVY,w:2,label:1}],{W,H:innerWidth<640?220:300,dates:seg.map(z=>z[0]),yf:v=>fmt(v,2)+"%",area:1,tip:(i,S)=>{const d=i>0?bp(S[0].pts[i],S[0].pts[i-1]):null;return`<div class="tv num">${fmt(S[0].pts[i],3)}%</div>${d!=null?`<div class="num">${fbp(d)} vs. prior day</div>`:""}`}})}
 /* TradingView official free Advanced Chart widget (attribution kept as shipped). Lazy: only called when a Live tab opens. */
 const TV={AXP:"NYSE:AXP",HHH:"NYSE:HHH",INTC:"NASDAQ:INTC",JPM:"NYSE:JPM",LMT:"NYSE:LMT",MA:"NYSE:MA",MRNA:"NASDAQ:MRNA",MSFT:"NASDAQ:MSFT",NVDA:"NASDAQ:NVDA",PS:"NYSE:PS",RJF:"NYSE:RJF",SPY:"AMEX:SPY",TSM:"NYSE:TSM",UBER:"NYSE:UBER",V:"NYSE:V",FNMA:"OTC:FNMA",FMCC:"OTC:FMCC",XLP:"AMEX:XLP",XLE:"AMEX:XLE",XLF:"AMEX:XLF",
  "BZ=F":"TVC:UKOIL","GC=F":"TVC:GOLD","^VIX":"CAPITALCOM:VIX","DX-Y.NYB":"CAPITALCOM:DXY","^TNX":"US10Y"};
@@ -282,7 +282,7 @@ function renderSnap(){const pn=$("#snp");if(!snSym){pn.hidden=true;pn.innerHTML=
 if(has("#snp"))document.querySelectorAll(".sct").forEach(b=>b.onclick=()=>{if(snSym==b.dataset.sym){snSym=null}else{snSym=b.dataset.sym;snLive=!!TV[snSym]}renderSnap();if(snSym)$("#snp").scrollIntoView({behavior:"smooth",block:"nearest"})});
 document.querySelectorAll(".asof2").forEach(e=>e.innerHTML=asofNote());
 /* old News & Events / calendar anchors: those sections were dropped Nov 14 2026; send people to Trending on Portfolio */
-if(has("#wl")&&["#s-cal","#s-earn","#s-macro","#s-up","#s-feed","#s-big","#s-stock"].includes(location.hash))location.replace("index.html#s-heads");
+if(has("#wl")&&["#s-cal","#s-earn","#s-macro","#s-up","#s-feed","#s-big","#s-stock"].includes(location.hash))location.replace("portfolio.html#s-heads");
 /* news page */
 const item=i=>`<div class="it"><div class="h">${esc(i.headline)}</div>${i.summary?`<div class="b">${esc(i.summary)}</div>`:""}<div class="m"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source)}</a></div></div>`;
 if(has("#stock"))$("#stock").innerHTML=D.tickers.filter(t=>(D.news[t]||[]).length).map(t=>`<div class="sn"><div class="sub2 lgh" style="margin:0 0 var(--s4)">${lg(t,"s")}<a href="portfolio.html#${t}">${t}</a> <span class="cap" style="font-weight:400">${esc(D.tick[t]?.name||"")}</span></div><div class="items">${D.news[t].map(item).join("")}</div></div>`).join("")||'<div class="empty">No stock news today.</div>';
@@ -303,7 +303,7 @@ if(has("#pv-big"))$("#pv-big").innerHTML=D.big.slice(0,2).map(b=>`<div class="it
  if(pgn=="markets"){L=Array.isArray(D.topline_points)&&D.topline_points.length?D.topline_points.map(esc):sents(D.topline);S.textContent="From today's digest"}
  else if(pgn=="index"){const hs=D.tickers.filter(t=>t!="SPY"&&P[t]&&P[t].d1!=null),wl=hs.reduce((a,t)=>a+P[t].d1,0)/hs.length,sp=P.SPY?.d1,srt=hs.slice().sort((a,b)=>P[b].d1-P[a].d1),hi=srt[0],lo=srt[srt.length-1];
   L=[`Portfolio <b>${pct(wl)}</b> today${sp==null?"":`, ${wl>=sp?"ahead of":"behind"} SPY at ${pct(sp)}`}.`,`Top mover: <b>${hi}</b> ${pct(P[hi].d1)} (${esc(D.tick[hi].name)}).`,`Bottom mover: <b>${lo}</b> ${pct(P[lo].d1)} (${esc(D.tick[lo].name)}).`];
-  S.textContent=`Equal weight, ${hs.length} holdings vs prior close.`}
+  S.textContent=`Equal weight, ${hs.length} holdings vs. prior close.`}
  else if(pgn=="calendar"){const now=D.lastbar,lim=new Date(now+"T12:00:00");lim.setDate(lim.getDate()+7);const k=lim.toISOString().slice(0,10);let ev=D.cal.filter(c=>c.date>=now&&c.date<=k);if(!ev.length)ev=D.cal.slice(0,3);
   L=ev.slice(0,3).map(c=>`<b>${wd(c.date)}</b>: ${esc(c.kind=="Earnings"?(c.t||c.title)+" earnings":c.title)}${c.time?" ("+esc(c.time.toLowerCase())+")":""}.`);
   if(D.macro_note)L.push("Macro: "+esc(D.macro_note));if(!L.length)L=["Nothing scheduled in the next 14 days."];S.textContent="Earnings dates via Yahoo Finance; macro from today's digest."}
@@ -355,10 +355,10 @@ if(has("#heads")){/* Nov 9 2026: Stock news and Leaders on the record moved here
   items.map((el,i)=>[el,sz[i]]).slice(n).sort((a,b)=>b[1]-a[1]).forEach(([el,h])=>{const k=hts.indexOf(Math.min(...hts));cols[k].appendChild(el);hts[k]+=h+24});lastN=n};
  H.innerHTML=boxes;H.querySelectorAll(".hqt").forEach(q=>{const tg=()=>{const o=q.classList.toggle("open");q.setAttribute("aria-expanded",o);pack()};q.onclick=tg;q.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();tg()}}});H.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",pack));pack();let rzh;addEventListener("resize",()=>{clearTimeout(rzh);rzh=setTimeout(pack,150)});
  $("#heads").querySelectorAll(".hbt").forEach(a=>a.onclick=e=>{e.preventDefault();select(a.dataset.t,true);if(innerWidth>=1100)$("#s-port").scrollIntoView({behavior:"smooth",block:"start"})})}
-/* index.html is Portfolio again (Nov 14 2026); ticker hashes are handled below. Keep portfolio.html#NVDA working too. */
+/* portfolio.html is the Investment Watchlist; index.html is the landing page, which forwards old index.html#TICKER links here */
 /* old overview anchors moved to markets.html */
 if(has("#wl")&&["#s-snap","#ustc","#hist","#usttiles","#s-sub"].includes(location.hash)&&location.hash!="#s-sub")location.replace("markets.html"+location.hash);
-/* ticker deep link: index.html#NVDA or portfolio.html#NVDA */
+/* ticker deep link: portfolio.html#NVDA */
 if(has("#wl")&&(D.dropped||[]).includes(decodeURIComponent(location.hash.slice(1)).toUpperCase()))history.replaceState(null,"",location.pathname+location.search);/* preview: FNMA/FMCC/INTC left the portfolio; old links open the page at the top */
 if(has("#wl")){const hk=decodeURIComponent(location.hash.slice(1)).toUpperCase();const dl=D.tickers.includes(hk);renderWL();if(dl)select(hk);if(dl)setTimeout(()=>$("#detail").scrollIntoView({block:"start"}),50)}
 if(has("#cmp"))cmp();let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(has("#detail")&&sel&&!dLive)renderDetail();if(has("#cmp"))cmp();if(has("#usthist")&&$("#usthist").style.display!="none")renderUST()},150)});
@@ -372,7 +372,7 @@ const LIVE=D.tickers.filter(t=>TV[t]);
 tvWidget($("#tape"),"ticker-tape",{symbols:LIVE.map(t=>({proName:TV[t],title:t})),showSymbolLogo:false,displayMode:"compact"});
 
 
-/* home: Portfolio today as three KPI stat boxes (same data as summary) */
+/* home: Watchlist today as three KPI stat boxes (same data as summary) */
 (function(){if(document.body.dataset.page!="index"||!has("#s-top"))return;
  const hs=D.tickers.filter(t=>t!="SPY"&&P[t]&&P[t].d1!=null);if(!hs.length)return;
  const wl=hs.reduce((a,t)=>a+P[t].d1,0)/hs.length,sp=P.SPY?.d1,srt=hs.slice().sort((a,b)=>P[b].d1-P[a].d1),hi=srt[0],lo=srt.at(-1);
@@ -380,7 +380,7 @@ tvWidget($("#tape"),"ticker-tape",{symbols:LIVE.map(t=>({proName:TV[t],title:t})
  const mv=(lab,t)=>`<section class="card kpi"><div class="kl">${lab}</div>${lg(t,"kpl")}${kv(P[t].d1)}<div class="kid"><b>${t}</b><span>${esc(D.tick[t].name)}</span></div></section>`;
  const df=sp==null?null:wl-sp,pill=df==null?"":`<span class="kpill ${df>=0?"g":"l"}">${df>=0?"Ahead of":"Behind"} SPY by ${fmt(Math.abs(df),2)} pts</span>`;
  const w=document.createElement("div");w.className="kpiw";w.id="s-top";
- w.innerHTML=`<div class="kpis"><section class="card kpi"><div class="kl">Portfolio today</div><span class="lg kpl kshield"><img src="favicon.svg" alt=""></span>${kv(wl)}<div class="kid">${pill}<span>${sp==null?"":`SPY ${sp>=0?"+":""}${fmt(sp,2)}% · `}Equal weight, ${hs.length} holdings vs prior close.</span></div></section>${mv("Top mover",hi)}${mv("Bottom mover",lo)}</div>`;
+ w.innerHTML=`<div class="kpis"><section class="card kpi"><div class="kl">Watchlist today</div><span class="lg kpl kshield"><img src="favicon.svg" alt=""></span>${kv(wl)}<div class="kid">${pill}<span>${sp==null?"":`SPY ${sp>=0?"+":""}${fmt(sp,2)}% · `}Equal weight, ${hs.length} holdings vs. prior close.</span></div></section>${mv("Top mover",hi)}${mv("Bottom mover",lo)}</div>`;
  $("#s-top").replaceWith(w);w.parentElement.classList.add("kprow")})();
 /* holdings: equal visible whitespace between ALL columns */
 (function(){const t=$("#wl");if(!t)return;let busy=false;
@@ -425,4 +425,48 @@ tvWidget($("#tape"),"ticker-tape",{symbols:LIVE.map(t=>({proName:TV[t],title:t})
  vp.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;dx=0;dragging=true;stop()},{passive:true});
  vp.addEventListener("touchmove",e=>{if(!dragging)return;dx=e.changedTouches[0].clientX-startX},{passive:true});
  vp.addEventListener("touchend",()=>{if(!dragging)return;dragging=false;if(Math.abs(dx)>40)go(i+(dx<0?1:-1),true);start()});
+})();
+
+/* Active Exposure (Dec 13 2026): sortable Personal book table and price performance chart. Uses D.hist from data.js, which the daily build refreshes. Percent returns only. */
+(function(){
+ if(has("#op-tbl")){const tb=$("#op-tbl tbody");let k="wt",d=-1;
+  const draw=()=>{$("#op-tbl").querySelectorAll("thead th[data-k]").forEach(h=>{const on=h.dataset.k==k;h.classList.toggle("on",on);h.setAttribute("aria-sort",on?(d<0?"descending":"ascending"):"none");h.querySelector(".ar").textContent=on?(d<0?"\u25BC":"\u25B2"):""});
+   [...tb.rows].sort((a,b)=>d*(+a.dataset[k]-+b.dataset[k])).forEach(r=>tb.appendChild(r))};
+  $("#op-tbl").querySelectorAll("thead th[data-k]").forEach(h=>{const go=()=>{const nk=h.dataset.k;d=nk==k?-d:-1;k=nk;draw()};h.onclick=go;h.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();go()}}});
+  draw()}
+ if(has("#opchart")&&D&&D.hist&&D.hist.SPY){
+  const SER=[["HHH","var(--ink)","",2],["SPY","#9DB8FF","",2],["UBER","var(--blue)","",2],["BOOK","var(--ink)","6 4",2.5]];
+  const NM={HHH:"HHH",SPY:"SPY",UBER:"UBER",BOOK:"Personal book"},WT={HHH:.470,SPY:.413,UBER:.117};
+  let rg="1Y";
+  const draw=()=>{const sh=D.hist.SPY,i0=since(sh,rg),dates=sh.slice(i0).map(z=>z[0]);
+   const ser=k=>{const m=new Map(D.hist[k].map(z=>[z[0],z[1]]));let last=null;const raw=dates.map(d=>{if(m.has(d))last=m.get(d);return last});const b=raw.find(v=>v!=null);return raw.map(v=>v==null?null:(v/b-1)*100)};
+   const S={HHH:ser("HHH"),SPY:ser("SPY"),UBER:ser("UBER")};
+   S.BOOK=dates.map((_,i)=>S.HHH[i]==null||S.SPY[i]==null||S.UBER[i]==null?null:WT.HHH*S.HHH[i]+WT.SPY*S.SPY[i]+WT.UBER*S.UBER[i]);
+   const L=SER.map(([k,c,ds,w])=>({pts:S[k],color:c,dash:ds,w,label:k}));
+   $("#opchart").innerHTML=axisChart(L,{W:Math.max(300,$("#opchart").clientWidth||900),H:innerWidth<640?240:320,dates,yf:v=>(v>0?"+":"")+fmt(v,0)+"%",zero:1,tip:(i,Q)=>Q.filter(s=>s.pts[i]!=null).slice().sort((a,b)=>b.pts[i]-a.pts[i]).map(s=>`<div class="tr"><b style="color:${s.label=="SPY"?"var(--ink)":s.color}">${NM[s.label]}</b><span class="num">${fp(s.pts[i],1)}</span></div>`).join("")});
+   $("#opchips").innerHTML=SER.map(([k,c,ds])=>`<span class="cap num opcl"><i style="background:${c}${ds?";background:repeating-linear-gradient(90deg,"+c+" 0 5px,transparent 5px 8px)":""}"></i><b>${NM[k]}</b> ${fp(S[k][S[k].length-1],1)}</span>`).join("")+`<span class="cap num">since ${md(dates[0])} close</span>`;
+   $("#opr").innerHTML=["1M","3M","YTD","1Y"].map(r=>`<button type="button" class="${r==rg?"on":""}">${r}</button>`).join("");
+   $("#opr").querySelectorAll("button").forEach(b=>b.onclick=()=>{rg=b.textContent;draw()})};
+  draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)})}
+})();
+
+/* Donut hover/tap tooltip (Dec 13 2026): custom tooltip styled like the chart tooltip, replaces native <title>. */
+(function(){
+ document.querySelectorAll("svg.opd").forEach(svg=>{
+  const wrap=svg.parentNode;wrap.classList.add("opdw");
+  let tip=null,cur=null;
+  const hide=()=>{if(tip)tip.style.display="none";svg.classList.remove("hov");svg.querySelectorAll(".ops.on").forEach(e=>e.classList.remove("on"));cur=null};
+  const show=(seg,x,y)=>{
+   if(!tip){tip=document.createElement("div");tip.className="tip";wrap.appendChild(tip)}
+   if(cur!==seg){svg.querySelectorAll(".ops.on").forEach(e=>e.classList.remove("on"));seg.classList.add("on");svg.classList.add("hov");cur=seg}
+   tip.innerHTML='<div class="tr"><b>'+seg.dataset.l+'</b><span class="num">'+seg.dataset.v+'</span></div>';
+   tip.style.display="block";
+   const wr=wrap.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+   let L=x-wr.left+12,T=y-wr.top-th-10;if(L+tw>wr.width)L=x-wr.left-tw-12;if(T<0)T=y-wr.top+14;
+   tip.style.left=Math.max(0,L)+"px";tip.style.top=T+"px"};
+  svg.addEventListener("pointermove",e=>{const seg=e.target.closest&&e.target.closest(".ops");if(!seg){if(e.pointerType=="mouse")hide();return}show(seg,e.clientX,e.clientY)});
+  svg.addEventListener("pointerdown",e=>{const seg=e.target.closest&&e.target.closest(".ops");if(seg)show(seg,e.clientX,e.clientY);else hide()});
+  svg.addEventListener("pointerleave",e=>{if(e.pointerType=="mouse")hide()});
+  document.addEventListener("pointerdown",e=>{if(!svg.contains(e.target))hide()});
+ });
 })();

@@ -415,9 +415,9 @@ body.drawer .sb{box-shadow:0 8px 32px rgba(16,24,40,.10)}
 
 /* ===== spacing system (8px base) — single source of truth, overrides earlier ad-hoc rules ===== */
 :root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
- --pad-card:var(--s5);--gap-card:var(--s5);--gap-title:var(--s4);--row-h:56px;--cell-x:var(--s2);--cell-edge:var(--s3);
+ --pad-card:30px;--gap-card:32px;--gap-title:22px;--row-h:56px;--cell-x:var(--s2);--cell-edge:var(--s3);
  --gap-legend:var(--s2);--gap-cap:var(--s3);--bar-h:20px;--bar-gap:var(--s3)}
-@media(max-width:640px){:root{--pad-card:var(--s4);--gap-card:var(--s4);--cell-x:var(--s1);--cell-edge:var(--s2)}}
+@media(max-width:640px){:root{--pad-card:20px;--gap-card:22px;--gap-title:18px;--cell-x:var(--s1);--cell-edge:var(--s2)}}
 .card,.dg{padding:var(--pad-card)}
 .grid,main.grid,.shell>main{gap:var(--gap-card)}
 .grid>.grid{margin:0}
@@ -822,3 +822,152 @@ body:is([data-page="index"],[data-page="markets"]) .dcarousel .dhero.card:hover{
 @media(prefers-reduced-motion:reduce){.dcarousel-track{transition:none}}
 @media(max-width:1100px){.dcarousel-btn{top:calc(100cqw / 2 / 2)}}
 @media(max-width:640px){.dcarousel-btn{top:calc(100cqw * 9 / 16 / 2);width:32px;height:32px;left:6px}.dcarousel-btn.next{right:6px;left:auto}.dcarousel-dots{padding-bottom:var(--s3)}}
+
+/* Open Positions (Dec 13 2026): personal book allocation and distilled UBER / HHH research. Same tokens, cards and nav as the rest of the site. */
+.op2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media(max-width:1100px){.op2{grid-template-columns:minmax(0,1fr)}}
+.op .dh{margin-bottom:var(--s3)}.op .dh .pill{margin-left:auto}
+.opst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--grey);border-bottom:1px solid var(--grey)}
+.opst .k{font-size:var(--t-xs);color:var(--mute)}.opst .v{font-size:var(--t-card);font-weight:700;margin-top:2px}.opst .v .up{font-size:var(--t-sm)}
+@media(max-width:640px){.opst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:grid;gap:var(--s2);margin-bottom:var(--s2)}
+.opr{display:grid;grid-template-columns:40px minmax(0,1fr) 104px;align-items:center;gap:var(--s3)}
+.opr b{text-align:right;font-size:var(--t-body)}
+.opk{position:relative;height:16px;background:var(--grey);border-radius:3px;overflow:hidden}
+.opf{position:absolute;left:0;top:0;bottom:0;background:var(--blue);opacity:.35;border-radius:3px}.opf.b{opacity:1}
+.opz{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);z-index:2}
+.opb{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2);line-height:1.5}
+.opm{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;margin-bottom:var(--s2)}
+.opd{flex:none;max-width:100%;height:auto}
+.opl{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);flex:1 1 200px;min-width:0}
+.opl li{display:flex;align-items:center;gap:var(--s2)}.opl i{width:10px;height:10px;border-radius:2px;flex:none}.opl .opn{flex:1;min-width:0}.opl b{margin-left:auto}
+.opbk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s6);align-items:center;margin-bottom:var(--s3)}
+@media(max-width:900px){.opbk{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
+
+/* Active Exposure sorting + performance (Dec 13 2026) */
+#op-tbl thead th[data-k]{cursor:pointer}
+#op-tbl .thl{position:relative;display:inline-block}
+#op-tbl .thl .ar{position:absolute;top:50%;transform:translateY(-50%);right:calc(100% + 2px);margin:0}
+.opcl{display:inline-flex;align-items:center;gap:var(--s1);margin-right:var(--s3)}
+.opcl i{display:inline-block;width:14px;height:3px;border-radius:2px}
+
+/* Donut hover tooltip (Dec 13 2026): same look as the chart .tip */
+.opdw{position:relative}
+.opd .ops{transition:opacity .12s ease;cursor:default}
+.opd.hov .ops{opacity:.55}.opd.hov .ops.on{opacity:1}
+.opd text{pointer-events:none}
+
+/* About page + LinkedIn (Dec 13 2026). Same tokens and cards as the rest of the site. */
+.abh{display:flex;align-items:center;justify-content:space-between;gap:var(--s4) var(--s5);flex-wrap:wrap}
+.abhm{display:flex;align-items:center;gap:var(--s5);min-width:0}
+.abav{width:112px;height:112px;border-radius:50%;flex:none;object-fit:cover;border:1px solid var(--line)}
+.abav.abph{display:flex;align-items:center;justify-content:center;background:var(--grey);color:var(--blue);font-size:36px;font-weight:700;letter-spacing:.02em}
+.abn{font-size:var(--t-title);font-weight:700;line-height:1.2;color:var(--ink)}
+.abr{font-size:var(--t-card);font-weight:600;margin:var(--s1) 0 var(--s1)}
+.abli{display:inline-flex;align-items:center;gap:var(--s2);background:var(--blue);color:#FFFFFF;font-weight:600;font-size:var(--t-sm);padding:var(--s2) var(--s4);border-radius:8px}
+.abli svg{width:18px;height:18px;fill:currentColor;flex:none}
+.abli:hover{background:#FFFFFF;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);text-decoration:none}
+.abp{max-width:720px}.abp p{margin:0 0 var(--s3);line-height:1.6}.abp p:last-child{margin-bottom:0}
+.abt{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.abt li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--grey)}
+.abt li:last-child{border-bottom:0;padding-bottom:0}
+.abw{font-size:var(--t-sm);color:var(--mute);font-weight:600;padding-top:2px}
+.abd b{display:block}.abo{display:block;color:var(--body)}
+.abg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.abc{border:1px solid var(--line);border-radius:12px;padding:var(--s4)}
+.abc p{margin:var(--s1) 0 0;line-height:1.55}
+.abk{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#FFFFFF;font-size:var(--t-xs);font-weight:700;margin-bottom:var(--s2);flex:none}
+.abc .abk{display:flex}
+.abs{list-style:none;margin:0 0 var(--s3);padding:0;display:grid;gap:var(--s3)}
+.abs li{display:flex;gap:var(--s3);align-items:flex-start}.abs li .abk{margin:0}
+.abfine{margin-top:calc(-1 * var(--s2))}
+.sfli{display:inline-flex;vertical-align:middle;margin-left:var(--s2);color:var(--mute);opacity:.9}
+.sfli svg{width:16px;height:16px;fill:currentColor}
+.sfc a.sfli{color:var(--mute);font-weight:400}.sfc a.sfli:hover{color:var(--blue)}
+@media(max-width:900px){.abg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.abhm{gap:var(--s4)}.abav{width:80px;height:80px}.abav.abph{font-size:26px}.abt li{grid-template-columns:minmax(0,1fr);gap:var(--s1)}.abli{width:100%;justify-content:center}}
+
+/* Background entries without descriptions (Dec 13 2026): tighter, even rows */
+.abt{gap:var(--s3)}
+.abt li{padding-bottom:var(--s3);align-items:baseline}
+
+
+/* Investment process, visual version (Dec 13 2026) */
+.lpv{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch;margin-top:var(--s2)}
+.lpn{display:flex;flex-direction:column;align-items:center;min-width:0}
+.lpnode{position:relative;width:64px;height:64px;border-radius:50%;background:var(--surf);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:var(--s3);z-index:1}
+.lpic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.lpnum{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#FFFFFF;font-size:var(--t-xs);font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--surf)}
+.lpcard{width:100%;flex:1;border:1px solid var(--line);border-radius:12px;padding:var(--s3) var(--s4) var(--s4);text-align:left}
+.lpcard b{display:block;margin-bottom:var(--s2)}
+.lpul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:var(--t-sm);line-height:1.45}
+.lpul li::marker{color:var(--blue)}
+.lpconn{position:relative;height:64px;display:flex;align-items:center;color:var(--blue)}
+.lpconn svg:first-child{width:100%;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lphd{position:absolute;right:-2px;top:50%;width:12px;height:12px;margin-top:-6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lpgap{margin-top:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:6px;row-gap:10px}
+.lpgr{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;font-size:var(--t-2xs);color:var(--ink);line-height:1;position:relative}
+.lpgr>span{white-space:nowrap}
+.lpgt2{display:block}
+.lpgbar{display:block;height:9px;border-radius:2px}
+.lpgbar.p{width:56%;background:var(--blue);opacity:.45}.lpgbar.v{width:100%;background:var(--ink)}
+.lpgtick{display:none}
+.lpgb{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:4px}
+.lpbr2{display:block;width:7px;align-self:stretch;margin:15px 0 4px;border-top:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);border-right:1.5px solid var(--blue)}
+.lpgb b{color:var(--blue);font-size:var(--t-2xs);white-space:nowrap}
+.lpret{position:relative;height:46px;margin:0 calc((100% - 3*44px)/8) 0;color:var(--blue)}
+.lpret>svg:first-child{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lpret-h{position:absolute;left:4.2%;top:-4px;width:13px;height:13px;margin-left:-6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lpret-l{position:absolute;left:50%;top:32px;transform:translate(-50%,-50%);background:var(--surf);padding:0 8px;font-size:var(--t-xs);font-weight:600}
+.lpretm{display:none}
+.lpcap{margin-top:var(--s3)}
+@media(max-width:900px){
+ .lpv{grid-template-columns:minmax(0,1fr);gap:0}
+ .lpn{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--s3);align-items:start}
+ .lpnode{width:52px;height:52px;margin:0;grid-row:1}
+ .lpic svg{width:25px;height:25px}
+ .lpcard{grid-column:2;grid-row:1}
+ .lpconn{height:30px;width:52px;justify-content:center}
+ .lpconn svg:first-child{width:24px;height:100%;transform:rotate(90deg)}
+ .lphd{right:auto;left:50%;top:auto;bottom:-3px;margin:0 0 0 -6px;transform:rotate(90deg)}
+ .lpret{display:none}
+ .lpretm{display:block;position:relative;height:54px;margin:0 0 var(--s2) 0;color:var(--blue)}
+ .lpretm>svg:first-child{position:absolute;left:0;top:0;width:40px;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .lpretm-h{position:absolute;left:6px;top:-3px;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .lpretm span{position:absolute;left:50px;bottom:0;font-size:var(--t-xs);font-weight:600}
+}
+
+/* About page spacing sweep (Dec 13 2026): scoped to body[data-page="about"] so other pages are unchanged */
+body[data-page="about"] .abh{gap:var(--s5) var(--s6)}
+body[data-page="about"] .abhm{gap:32px}
+body[data-page="about"] .abr{margin:6px 0 6px}
+body[data-page="about"] .abt{gap:16px}
+body[data-page="about"] .abt li{padding-bottom:16px}
+body[data-page="about"] .opb{gap:10px;line-height:1.6}
+body[data-page="about"] .lpv{margin-top:var(--s3);grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr) 52px minmax(0,1fr) 52px minmax(0,1fr)}
+body[data-page="about"] .lpnode{margin-bottom:16px}
+body[data-page="about"] .lpcard{padding:16px 18px 18px}
+body[data-page="about"] .lpcard b{margin-bottom:10px}
+body[data-page="about"] .lpul{gap:7px;line-height:1.55}
+body[data-page="about"] .lpgap{margin-top:16px}
+body[data-page="about"] .lpret{margin-left:calc((100% - 3*52px)/8);margin-right:calc((100% - 3*52px)/8);margin-top:4px}
+body[data-page="about"] .lpcap{margin-top:16px;line-height:1.5}
+body[data-page="about"] .abfine{margin-top:0;line-height:1.6}
+@media(max-width:900px){
+ body[data-page="about"] .lpv{grid-template-columns:minmax(0,1fr)}
+ body[data-page="about"] .lpn{column-gap:16px}
+ body[data-page="about"] .lpconn{height:36px}
+ body[data-page="about"] .lpretm{margin-top:4px;margin-bottom:12px}
+}
+@media(max-width:640px){
+ body[data-page="about"] .abhm{gap:20px}
+ body[data-page="about"] .abt{gap:14px}
+ body[data-page="about"] .abt li{padding-bottom:14px;gap:6px}
+}
+
+/* Sitewide cohesion pass (Dec 13 2026): one rhythm for About, Macro Market, Investment Watchlist and Active Exposure.
+   Card padding, card gap and title gap come from --pad-card, --gap-card and --gap-title in the spacing system above. */
+.ph{margin-bottom:0}
+.sub2{margin:28px 0 14px}
+.seg button{line-height:20px}
+@media(max-width:640px){.sub2{margin:24px 0 12px}}
