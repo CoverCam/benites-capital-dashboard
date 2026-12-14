@@ -998,3 +998,29 @@ body[data-page="about"] .abfine{margin-top:0;line-height:1.6}
 
 /* Footer credit line moved to the bottom right of the left footer card, under the disclaimer (Dec 14 2026). */
 .sf .sfd>.sfc{margin:auto 0 0;padding-top:var(--s4);align-self:flex-end;text-align:right;margin-left:0}
+
+/* About profile header card refresh (Dec 14 2026): one title line, pin location, gradient wash, photo ring, LinkedIn + X.
+   Scoped to .abh / body[data-page="about"] so other pages are unchanged. */
+.abh{position:relative;overflow:hidden;isolation:isolate;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.abh:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(30,58,138,.10)}
+.abh .abav{border:3px solid #FFFFFF;box-shadow:0 0 0 3px var(--blue),0 6px 18px rgba(41,98,255,.22);transition:transform .25s ease,box-shadow .25s ease}
+.abh:hover .abav{transform:scale(1.03)}
+.abh .abloc{display:inline-flex;align-items:center;gap:5px;margin-top:2px;font-size:var(--t-sm);font-weight:500;color:#4B5563;line-height:1.4}
+.abh .abpin{font-size:14px;line-height:1}
+.abh .absoc{display:flex;align-items:center;gap:10px;flex:none}
+.abh .abli{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+.abh .abli:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--navy),0 4px 12px rgba(41,98,255,.18)}
+.abh .ablx{padding-left:14px;padding-right:14px;background:#FFFFFF;color:var(--ink);box-shadow:inset 0 0 0 1px #D1D5DB}
+.abh .ablx:hover{background:var(--ink);color:#FFFFFF;box-shadow:0 4px 12px rgba(28,31,36,.18)}
+@media(max-width:640px){
+ body[data-page="about"] .abh{flex-direction:column;align-items:flex-start}
+ body[data-page="about"] .abh .absoc{width:100%}
+ body[data-page="about"] .abh .abli{flex:1 1 0;width:auto;justify-content:center}
+ body[data-page="about"] .abh .ablx{flex:0 0 auto;min-width:64px}
+}
+@media(prefers-reduced-motion:reduce){.abh,.abh .abav,.abh .abli{transition:none}.abh:hover,.abh .abli:hover{transform:none}.abh:hover .abav{transform:none}}
+/* live quotes (Dec 14 2026) */
+.lv-up,.lv-dn{border-radius:4px;animation:lvf 1.7s ease-out}.lv-up{--lvc:rgba(41,98,255,.20)}.lv-dn{--lvc:rgba(28,31,36,.14)}
+@keyframes lvf{0%{background:var(--lvc)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.lv-up,.lv-dn{animation:none}}
+#op-tbl .opth{gap:var(--s2)}#op-tbl .opth .lg{--z:22px}

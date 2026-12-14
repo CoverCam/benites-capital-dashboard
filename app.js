@@ -261,11 +261,12 @@ document.querySelectorAll("form[data-sub]").forEach(f=>f.onsubmit=e=>{e.preventD
  fetch(SUB_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body}).then(()=>{m.textContent="You're on the list. The next digest lands in your inbox.";f.email.value=""}).catch(()=>m.textContent="Something went wrong. Try again.")});
 
 /* sector heatmap (Markets): 11 S&P sector SPDRs, day change, built in data.js */
-(function(){if(!has("#sect"))return;const S=D.sectors||{},items=(S.items||[]).slice().sort((a,b)=>(b.chg??-Infinity)-(a.chg??-Infinity));
+function renderSect(){if(!has("#sect"))return;const S=D.sectors||{},items=(S.items||[]).slice().sort((a,b)=>(b.chg??-Infinity)-(a.chg??-Infinity));
  const max=Math.max(1.5,...items.map(x=>Math.abs(x.chg||0)));
  $("#sect").innerHTML=items.length?items.map(x=>{const p=Math.min(1,Math.abs(x.chg)/max),dir=x.chg>=0?"g":"l",pct=(x.chg>=0?"+":"")+fmt(x.chg,2)+"%";
   return`<div class="stx ${dir}" style="--p:${p.toFixed(3)}"><div class="stx-n">${esc(x.name)}${D.tickers.includes(x.t)?'<span class="stx-h">Held</span>':""}</div><div class="stx-t">${esc(x.t)}</div><div class="stx-v num">${pct}</div></div>`}).join(""):'<div class="empty">Sector data unavailable.</div>';
- if(has("#sectasof")){const bits=[S.asof,S.source?"Data via "+S.source+".":""].filter(Boolean);$("#sectasof").textContent=bits.join(S.asof&&!String(S.asof).endsWith(".")?". ":" ")}})();
+ if(has("#sectasof")){const bits=[S.asof,S.source?"Data via "+S.source+".":""].filter(Boolean);$("#sectasof").textContent=bits.join(S.asof&&!String(S.asof).endsWith(".")?". ":" ")}}
+renderSect();window.BC_sect=renderSect;
 /* snapshot chart panel (index): History = our data, Live = TradingView */
 let snSym=null,snLive=true,snRange="3M";
 function renderSnap(){const pn=$("#snp");if(!snSym){pn.hidden=true;pn.innerHTML="";document.querySelectorAll(".sct").forEach(b=>b.classList.remove("on"));return}
@@ -437,9 +438,9 @@ tvWidget($("#tape"),"ticker-tape",{symbols:LIVE.map(t=>({proName:TV[t],title:t})
   draw()}
  if(has("#opchart")&&D&&D.hist&&D.hist.SPY){
   const SER=[["HHH","var(--ink)","",2],["SPY","#9DB8FF","",2],["UBER","var(--blue)","",2],["BOOK","var(--ink)","6 4",2.5]];
-  const NM={HHH:"HHH",SPY:"SPY",UBER:"UBER",BOOK:"Personal book"},WT={HHH:.470,SPY:.413,UBER:.117};
+  const NM={HHH:"HHH",SPY:"SPY",UBER:"UBER",BOOK:"Personal book"},WT0={HHH:.470,SPY:.413,UBER:.117};
   let rg="1Y";
-  const draw=()=>{const sh=D.hist.SPY,i0=since(sh,rg),dates=sh.slice(i0).map(z=>z[0]);
+  const draw=()=>{const WT=window.BC_WT||WT0,sh=D.hist.SPY,i0=since(sh,rg),dates=sh.slice(i0).map(z=>z[0]);
    const ser=k=>{const m=new Map(D.hist[k].map(z=>[z[0],z[1]]));let last=null;const raw=dates.map(d=>{if(m.has(d))last=m.get(d);return last});const b=raw.find(v=>v!=null);return raw.map(v=>v==null?null:(v/b-1)*100)};
    const S={HHH:ser("HHH"),SPY:ser("SPY"),UBER:ser("UBER")};
    S.BOOK=dates.map((_,i)=>S.HHH[i]==null||S.SPY[i]==null||S.UBER[i]==null?null:WT.HHH*S.HHH[i]+WT.SPY*S.SPY[i]+WT.UBER*S.UBER[i]);
@@ -448,7 +449,7 @@ tvWidget($("#tape"),"ticker-tape",{symbols:LIVE.map(t=>({proName:TV[t],title:t})
    $("#opchips").innerHTML=SER.map(([k,c,ds])=>`<span class="cap num opcl"><i style="background:${c}${ds?";background:repeating-linear-gradient(90deg,"+c+" 0 5px,transparent 5px 8px)":""}"></i><b>${NM[k]}</b> ${fp(S[k][S[k].length-1],1)}</span>`).join("")+`<span class="cap num">since ${md(dates[0])} close</span>`;
    $("#opr").innerHTML=["1M","3M","YTD","1Y"].map(r=>`<button type="button" class="${r==rg?"on":""}">${r}</button>`).join("");
    $("#opr").querySelectorAll("button").forEach(b=>b.onclick=()=>{rg=b.textContent;draw()})};
-  draw();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)})}
+  draw();window.BC_opdraw=draw;let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)})}
 })();
 
 /* Donut hover/tap tooltip (Dec 13 2026): custom tooltip styled like the chart tooltip, replaces native <title>. */

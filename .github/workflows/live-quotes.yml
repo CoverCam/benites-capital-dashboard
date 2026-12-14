@@ -1,0 +1,43 @@
+name: Live quotes
+# Refreshes quotes.json (prices for www.benitescapital.com) every 10 minutes on weekdays during US market hours.
+# The site polls quotes.json once a minute and updates Active Exposure, the watchlist, the sector heatmap and the snapshot tiles.
+on:
+  schedule:
+    - cron: "*/10 13-21 * * 1-5"   # UTC; the gate step below keeps only 9:25 AM to 4:20 PM New York time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live-quotes
+  cancel-in-progress: false
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Market hours gate
+        id: gate
+        run: |
+          d=$(TZ=America/New_York date +%u); hm=$(TZ=America/New_York date +%H%M)
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || { [ "$d" -le 5 ] && [ "$hm" -ge 0925 ] && [ "$hm" -le 1620 ]; }; then echo "run=1" >> "$GITHUB_OUTPUT"; else echo "outside market hours ($d $hm ET)"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == '1'
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == '1'
+        with:
+          python-version: "3.12"
+      - name: Fetch quotes
+        if: steps.gate.outputs.run == '1'
+        run: |
+          pip install -q yfinance
+          python3 .github/scripts/update_quotes.py quotes.json
+      - name: Commit quotes.json
+        if: steps.gate.outputs.run == '1'
+        run: |
+          git config user.name "benites-capital-bot"
+          git config user.email "benitescapital@gmail.com"
+          git add quotes.json
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -qm "Live quotes $(TZ=America/New_York date '+%F %H:%M') ET"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && exit 0; sleep 5; done
+          exit 1
