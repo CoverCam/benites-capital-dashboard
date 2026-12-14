@@ -983,3 +983,18 @@ body[data-page="about"] .abfine{margin-top:0;line-height:1.6}
  .lpconn svg,.lpconn svg:first-child{width:24px;height:24px;transform:rotate(90deg)}
  .lprep{justify-content:flex-start;margin:16px 0 4px 14px}
 }
+
+/* Footer social icons: LinkedIn + X, right side of the crest / copyright row (Dec 14 2026). 20px icons in 36px tap targets; negative margins keep the row height and line the X icon up with the card edge. */
+.sf .sfd .sfr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.sf .sfd .sfr>.sfc{grid-column:1/-1;justify-self:end}
+.sfsoc{display:inline-flex;align-items:center;justify-self:end;margin-right:-8px}
+.sfsoc .sfli{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:-4px 0;border-radius:50%;color:#6B7280;opacity:1;transition:color .15s,background .15s}
+.sfsoc .sfli+.sfli{margin-left:-4px}
+.sfsoc .sfli svg{display:block;width:20px;height:20px;fill:currentColor}
+.sf .sfd a.sfli{color:#6B7280;font-weight:400}
+.sf .sfd a.sfli:hover{color:var(--blue);background:rgba(41,98,255,.08);text-decoration:none}
+.sf .sfd a.sfli:focus-visible{outline:none;color:var(--blue);box-shadow:0 0 0 3px rgba(41,98,255,.25)}
+@media(max-width:640px){.sf .sfd .sfr>.sfc{justify-self:start}}
+
+/* Footer credit line moved to the bottom right of the left footer card, under the disclaimer (Dec 14 2026). */
+.sf .sfd>.sfc{margin:auto 0 0;padding-top:var(--s4);align-self:flex-end;text-align:right;margin-left:0}
