@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
 BOOK = {"HHH": 760, "UBER": 225, "SPY": 68}   # Personal book shares (Active Exposure)
-WATCH = ["HHH", "JPM", "LMT", "MA", "MSFT", "NVDA", "PS", "RJF", "SPY", "TSM", "UBER", "V", "XLE", "XLP"]
+WATCH = ["HHH", "JPM", "LMT", "MA", "MSFT", "NVDA", "PS", "RJF", "SPY", "TSM", "UBER", "V", "XLE", "XLP", "ORCL"]
 SECTORS = ["XLK", "XLF", "XLV", "XLY", "XLC", "XLI", "XLP", "XLE", "XLU", "XLRE", "XLB"]
 SNAP = ["BZ=F", "^TNX", "GC=F", "^VIX", "DX-Y.NYB"]
 SYMS = list(dict.fromkeys(list(BOOK) + WATCH + SECTORS + SNAP))
