@@ -1024,32 +1024,3 @@ body[data-page="about"] .abfine{margin-top:0;line-height:1.6}
 @keyframes lvf{0%{background:var(--lvc)}100%{background:transparent}}
 @media(prefers-reduced-motion:reduce){.lv-up,.lv-dn{animation:none}}
 #op-tbl .opth{gap:var(--s2)}#op-tbl .opth .lg{--z:22px}
-
-
-/* Dec 18 2026: Trending stories carousel on Macro Market (preview, SHOW_TRENDING_CAROUSEL=1). 1200x630 email-format graphics. */
-.tcar.card{padding:var(--s5)}
-.tcar-vp{position:relative;overflow:hidden;border-radius:12px;background:var(--bg);touch-action:pan-y;outline:none}
-.tcar-vp:focus-visible{box-shadow:0 0 0 2px var(--blue)}
-.tcar-track{display:flex;align-items:stretch;transition:transform .45s ease;will-change:transform}
-.tcar-slide{flex:0 0 100%;min-width:100%;max-width:100%}
-.tcar-link{display:block;line-height:0}
-.tcar-link img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;-webkit-user-drag:none;user-select:none}
-.tcar-ctl{display:flex;align-items:center;gap:var(--s3);flex:none}
-.tcar-btn{width:30px;height:30px;margin:0;padding:0;border:1px solid #D5D9E0;border-radius:50%;background:#fff;color:#1C1F24;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.tcar-btn svg{width:15px;height:15px;display:block}
-.tcar-btn:hover{border-color:var(--blue);color:var(--blue)}
-.tcar-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.tcar-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s3);min-height:24px}
-.tcar-caps{min-width:0;flex:1 1 auto}
-.tcar-cap{display:flex;align-items:baseline;gap:var(--s3);min-width:0;color:var(--ink);font-weight:600;font-size:var(--t-sm)}
-.tcar-cap[hidden]{display:none}
-.tcar-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tcar-src{display:inline-flex;align-items:center;gap:3px;flex:none;color:var(--blue);font-weight:600;white-space:nowrap}
-.tcar-src svg{width:13px;height:13px}
-.tcar-dots{display:flex;align-items:center;gap:8px;flex:none}
-.tcar-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#C9CED6;cursor:pointer;transition:width .2s ease,background-color .2s ease}
-.tcar-dot.on,.tcar-dot[aria-current="true"]{background:var(--blue);width:22px;border-radius:4px}
-.tcar-dot:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.tcar-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
-@media(prefers-reduced-motion:reduce){.tcar-track{transition:none}}
-@media(max-width:640px){.tcar.card{padding:var(--s3) var(--s3) var(--s4)}.tcar h2{margin-bottom:var(--s3)}.tcar-vp,.tcar-link img{border-radius:10px}.tcar-ctl{gap:var(--s2)}.tcar-btn{width:28px;height:28px}}

@@ -472,37 +472,3 @@ tvWidget($("#tape"),"ticker-tape",{symbols:LIVE.map(t=>({proName:TV[t],title:t})
   document.addEventListener("pointerdown",e=>{if(!svg.contains(e.target))hide()});
  });
 })();
-
-
-/* Trending stories carousel on Macro Market (Dec 18 2026, preview): arrows, dots, keyboard, swipe, auto-advance paused on hover/focus/hidden tab. ?slide=N or #story-N pins a slide. */
-(function(){const root=document.querySelector(".tcar");if(!root)return;
- const vp=root.querySelector(".tcar-vp"),track=root.querySelector(".tcar-track"),slides=[...root.querySelectorAll(".tcar-slide")],n=slides.length;if(!track||!n)return;
- const dots=[...root.querySelectorAll(".tcar-dot")],caps=[...root.querySelectorAll(".tcar-cap")],prev=root.querySelector(".tcar-btn.prev"),next=root.querySelector(".tcar-btn.next"),live=root.querySelector(".tcar-live");
- const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,iv=parseInt(root.dataset.interval||"7000",10)||7000;
- let i=0,timer=null,hovering=false,focused=false,sx=0,sy=0,dx=0,swiping=false,moved=false;
- const q=parseInt(new URLSearchParams(location.search).get("slide")||"",10),h=(location.hash.match(/^#story-(\d+)$/)||[])[1];
- const pinned=(q>=1&&q<=n)||(+h>=1&&+h<=n);if(q>=1&&q<=n)i=q-1;else if(+h>=1&&+h<=n)i=+h-1;
- vp.tabIndex=0;
- function go(k,animate,announce){i=((k%n)+n)%n;track.style.transition=(!animate||reduce)?"none":"";track.style.transform="translateX("+(-i*100)+"%)";
-  slides.forEach((s,j)=>{const on=j===i;s.setAttribute("aria-hidden",on?"false":"true");const a=s.querySelector("a");if(a)a.tabIndex=on?0:-1});
-  dots.forEach((d,j)=>{d.classList.toggle("on",j===i);d.setAttribute("aria-current",j===i?"true":"false")});
-  caps.forEach((c,j)=>{c.classList.toggle("on",j===i);c.hidden=j!==i});
-  if(announce&&live){const t=caps[i]&&caps[i].querySelector(".tcar-h");live.textContent="Story "+(i+1)+" of "+n+(t?": "+t.textContent:"")}}
- function stop(){if(timer){clearInterval(timer);timer=null}}
- function start(){stop();if(reduce||n<2||hovering||focused||document.hidden||pinned)return;timer=setInterval(()=>go(i+1,true),iv)}
- go(i,false);start();
- root.addEventListener("mouseenter",()=>{hovering=true;stop()});
- root.addEventListener("mouseleave",()=>{hovering=false;start()});
- root.addEventListener("focusin",()=>{focused=true;stop()});
- root.addEventListener("focusout",()=>{setTimeout(()=>{if(!root.contains(document.activeElement)){focused=false;start()}},0)});
- document.addEventListener("visibilitychange",()=>{document.hidden?stop():start()});
- if(prev)prev.onclick=()=>{go(i-1,true,true);start()};
- if(next)next.onclick=()=>{go(i+1,true,true);start()};
- dots.forEach((d,j)=>d.onclick=()=>{go(j,true,true);start()});
- root.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(i-1,true,true);start()}else if(e.key==="ArrowRight"){e.preventDefault();go(i+1,true,true);start()}else if(e.key==="Home"){e.preventDefault();go(0,true,true)}else if(e.key==="End"){e.preventDefault();go(n-1,true,true)}});
- vp.addEventListener("touchstart",e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;dx=0;swiping=true;moved=false;stop()},{passive:true});
- vp.addEventListener("touchmove",e=>{if(!swiping)return;const t=e.changedTouches[0];dx=t.clientX-sx;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(t.clientY-sy))moved=true},{passive:true});
- vp.addEventListener("touchend",()=>{if(!swiping)return;swiping=false;if(moved&&Math.abs(dx)>40)go(i+(dx<0?1:-1),true,true);start()});
- vp.addEventListener("touchcancel",()=>{swiping=false;start()});
- vp.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
-})();
